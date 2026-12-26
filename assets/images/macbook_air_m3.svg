@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="218" viewBox="0 0 320 218">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#0D164A"/>
+      <stop offset=".6" stop-color="#3363EA"/>
+      <stop offset="1" stop-color="#65DAFF"/>
+    </linearGradient>
+    <linearGradient id="wave" x2=".2" y2="1">
+      <stop stop-color="#ACF8FF"/>
+      <stop offset=".45" stop-color="#2698FC"/>
+      <stop offset="1" stop-color="#131660"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#77869B"/>
+      <stop offset=".07" stop-color="#E5ECF5"/>
+      <stop offset=".7" stop-color="#AAB9CB"/>
+      <stop offset=".94" stop-color="#E3EAF4"/>
+      <stop offset="1" stop-color="#66788F"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="160" cy="201" rx="140" ry="4" fill="#132859" opacity=".12"/>
+  <rect x="29" y="16" width="262" height="178" rx="10" fill="#0F1622" stroke="#8693A6" stroke-width="2"/>
+  <rect x="35" y="22" width="250" height="162" rx="5" fill="url(#sky)"/>
+  <path d="M35 159C99 158 114 60 202 22H279C169 69 223 148 124 184H35Z" fill="url(#wave)"/>
+  <path d="M35 99C98 104 118 169 241 96L285 67V184H35Z" fill="url(#wave)"/>
+  <path d="M35 109C120 111 140 213 285 117V184H35Z" fill="#101D65" opacity=".68"/>
+  <path d="M139 21H181V26Q181 30 177 30H143Q139 30 139 26Z" fill="#0F1622"/>
+  <path d="M6 190H314Q313 201 294 201H26Q7 201 6 190Z" fill="url(#edge)" stroke="#8594A7"/>
+  <path d="M134 190H186Q185 195 179 195H141Q135 195 134 190Z" fill="#7D8C9D"/>
+</svg>

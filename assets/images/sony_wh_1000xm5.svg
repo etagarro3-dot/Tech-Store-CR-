@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="266" height="244" viewBox="0 0 266 244">
+  <defs>
+    <linearGradient id="band" x2=".1" y2="1">
+      <stop stop-color="#596074"/>
+      <stop offset=".3" stop-color="#2B3241"/>
+      <stop offset="1" stop-color="#11141C"/>
+    </linearGradient>
+    <linearGradient id="cup" x2="1" y2=".4">
+      <stop stop-color="#171D28"/>
+      <stop offset=".34" stop-color="#464E60"/>
+      <stop offset="1" stop-color="#1B202C"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="133" cy="230" rx="103" ry="6" fill="#14234B" opacity=".12"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M36 147V107C36 -7 230 -7 230 107V147" stroke="#171C26" stroke-width="13"/>
+    <path d="M37 97C43 -8 223 -8 229 97" stroke="url(#band)" stroke-width="25"/>
+    <path d="M54 50C88 1 179 1 212 50" stroke="#949AAC" stroke-width="2" opacity=".55"/>
+    <path d="M31 111H42M224 111H235" stroke="#D3AD81" stroke-width="3"/>
+  </g>
+  <g transform="rotate(-22 66 171)">
+    <rect x="59" y="115" width="45" height="113" rx="21" fill="url(#band)" stroke="#121724" stroke-width="2"/>
+    <rect x="25" y="119" width="48" height="104" rx="23" fill="url(#cup)"/>
+    <rect x="38" y="204" width="12" height="4" rx="2" fill="#0B0F15"/>
+  </g>
+  <g transform="rotate(22 200 171)">
+    <rect x="162" y="115" width="45" height="113" rx="21" fill="url(#band)" stroke="#121724" stroke-width="2"/>
+    <rect x="193" y="119" width="48" height="104" rx="23" fill="url(#cup)"/>
+    <path d="M212 132Q230 128 232 157" stroke="#7F899D" stroke-width="2" fill="none" opacity=".6"/>
+  </g>
+</svg>

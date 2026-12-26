@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="302" height="228" viewBox="0 0 302 228">
+  <defs>
+    <linearGradient id="fabric" x2=".25" y2="1">
+      <stop stop-color="#50CAE0"/>
+      <stop offset=".55" stop-color="#127BA4"/>
+      <stop offset="1" stop-color="#064466"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="164" cy="198" rx="109" ry="7" fill="#102048" opacity=".12"/>
+  <path d="M61 99Q8 76 14 40Q22 15 63 69" fill="none" stroke="#0B4967" stroke-width="13"/>
+  <path d="M61 99Q8 76 14 40Q22 15 63 69" fill="none" stroke="#63D2E2" stroke-dasharray="4 5" stroke-width="5"/>
+  <rect x="79" y="181" width="170" height="17" rx="6" fill="#092F48"/>
+  <rect x="43" y="38" width="246" height="155" rx="49" fill="#125471"/>
+  <rect x="43" y="35" width="241" height="152" rx="48" fill="url(#fabric)"/>
+  <g fill="none" stroke="#082D51" opacity=".43" stroke-width="4" stroke-dasharray="2 4">
+    <path d="M79 57H247M67 66H259M61 75H265M57 84H269M57 93H269M57 102H269M57 111H269M57 120H269M57 129H269M57 138H269M61 147H265M67 156H259M79 165H247"/>
+  </g>
+  <path d="M119 33H137M151 33H167M182 33H200" stroke="#153C59" stroke-width="6" stroke-linecap="round"/>
+  <rect x="121" y="83" width="84" height="56" rx="10" fill="#FF6629"/>
+  <path d="M139 106V116M151 100V122M163 94V128M175 100V122M187 106V116" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>
+</svg>

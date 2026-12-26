@@ -4,11 +4,12 @@ import flet as ft
 
 from frontend import estilos as e
 from frontend.banner import crear_banner
-from frontend.catalogo import crear_catalogo
+from frontend.catalogo import CATALOGO_PRODUCTOS
 from frontend.categorias import crear_categorias
 from frontend.datos_ejemplo import CATEGORIAS, DESTACADOS, PRODUCTOS
 from frontend.encabezado import crear_encabezado, crear_navegacion
 from frontend.pie_pagina import crear_pie
+from frontend.seccion_catalogo import crear_catalogo
 
 # inicio, laptops, celulares, audio, monitores, gaming, relojes o accesorios
 VISTA_PREVIA = "inicio"
@@ -23,9 +24,16 @@ def crear_inicio(ancho_ventana):
 
     secciones = []
     if portada:
-        titulo = "Catálogo"
-        productos = DESTACADOS
+        titulo = "Todos los productos"
+        productos = CATALOGO_PRODUCTOS
         secciones.extend([crear_banner(ancho), crear_categorias(ancho, escritorio)])
+        if DESTACADOS:
+            secciones.append(
+                crear_catalogo(
+                    "Productos destacados", DESTACADOS, ancho, escritorio,
+                    portada=True, destacados=True,
+                )
+            )
     else:
         titulo = CATEGORIAS[VISTA_PREVIA]["nombre"]
         productos = PRODUCTOS[VISTA_PREVIA]

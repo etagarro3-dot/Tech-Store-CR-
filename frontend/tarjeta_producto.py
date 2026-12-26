@@ -8,8 +8,9 @@ from frontend import estilos as e
 def imagen_producto(producto, compacta):
     elementos = [
         ft.Image(
-            src="/images/productos/" + producto["imagen"],
+            src="/" + producto["imagen"],
             semantics_label=producto["nombre"], fit=ft.BoxFit.CONTAIN,
+            error_content=ft.Icon(ft.Icons.BROKEN_IMAGE_OUTLINED, color=e.SECUNDARIO, size=40),
             top=25 if compacta else 29, bottom=10, left=0, right=0,
         ),
         ft.Icon(ft.Icons.FAVORITE_BORDER, color=e.TEXTO, size=20 if compacta else 24, top=0, right=0),
@@ -41,10 +42,11 @@ def valoracion(producto, compacta):
 
 
 def precio_y_carrito(precio, compacta):
+    precio_formateado = f"₡{precio:,.0f}".replace(",", ".")
     return ft.Row(
         [
             e.texto(
-                precio, 18 if compacta else e.TAM_PRECIO, e.EXTRABOLD,
+                precio_formateado, 18 if compacta else e.TAM_PRECIO, e.EXTRABOLD,
                 letras=-0.6, font_family_fallback=["Inter"], weight=ft.FontWeight.W_800,
             ),
             ft.Container(
@@ -59,6 +61,7 @@ def precio_y_carrito(precio, compacta):
 
 def tarjeta_producto(producto, ancho):
     compacta = ancho < e.ANCHO_COMPACTO
+    tamano_marca_id = 11 if compacta else 13
     tamano = max(14, min(e.TAM_PRODUCTO, ancho / 12.8))
     nombre = e.texto(
         producto["nombre"], tamano, e.BOLD, alto=1.15,
@@ -73,7 +76,16 @@ def tarjeta_producto(producto, ancho):
         content=ft.Column(
             [
                 imagen_producto(producto, compacta),
-                e.texto(producto["marca"].upper(), 11 if compacta else 13, e.MEDIUM, e.SECUNDARIO),
+                ft.Row(
+                    [
+                        e.texto(
+                            producto["marca"].upper(), tamano_marca_id, e.MEDIUM, e.SECUNDARIO,
+                            expand=True, max_lines=1, overflow=ft.TextOverflow.ELLIPSIS,
+                        ),
+                        e.texto(f'ID {producto["id"]}', tamano_marca_id, e.MEDIUM, e.SECUNDARIO),
+                    ],
+                    spacing=6,
+                ),
                 ft.Container(content=nombre, height=39 if compacta else 30, margin=ft.Margin.only(top=5)),
                 valoracion(producto, compacta),
                 ft.Container(

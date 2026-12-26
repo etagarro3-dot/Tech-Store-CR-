@@ -4,6 +4,8 @@ import flet as ft
 
 from frontend import estilos as e
 
+# Guarda la foto principal en assets/images/banners/ y actualiza IMAGEN.
+# Los puntos son decorativos. Si se añaden banners secundarios, define sus rutas aquí.
 IMAGEN = "/images/banners/banner_sony.png"
 MODELO = "SONY  /  WH-1000XM5"
 TITULO = "Tu música,\nsin distracciones."

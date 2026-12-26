@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="244" viewBox="0 0 296 244">
+  <defs>
+    <linearGradient id="metal" x2=".95" y2=".4">
+      <stop stop-color="#163670"/>
+      <stop offset=".32" stop-color="#3667B5"/>
+      <stop offset=".7" stop-color="#254E98"/>
+      <stop offset="1" stop-color="#10285A"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#365993"/>
+      <stop offset=".6" stop-color="#0E2552"/>
+      <stop offset="1" stop-color="#0B1940"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-21 148 122)">
+    <rect x="37" y="63" width="226" height="143" rx="15" fill="#101A42" opacity=".12"/>
+    <rect x="34" y="43" width="228" height="156" rx="14" fill="url(#edge)"/>
+    <rect x="34" y="41" width="228" height="139" rx="13" fill="url(#metal)" stroke="#506FA7" stroke-width="1.5"/>
+    <path d="M41 48H254" stroke="#89ACED" opacity=".4"/>
+    <path d="M123 94H146M134 94V125M152 94H174L159 125" stroke="#C8DBF8" stroke-width="6" fill="none"/>
+    <rect x="125" y="184" width="46" height="11" rx="5.5" fill="#050F26" stroke="#6580AC"/>
+    <rect x="132" y="188" width="32" height="3" rx="1.5" fill="#9EA7BF"/>
+    <circle cx="192" cy="189" r="2.5" fill="#64EAFF"/>
+  </g>
+</svg>

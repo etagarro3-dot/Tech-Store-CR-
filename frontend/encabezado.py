@@ -4,6 +4,7 @@ import flet as ft
 
 from frontend import estilos as e
 
+# Cambia esta ruta para reemplazar el símbolo del encabezado y del pie de página.
 LOGO = "/images/logo/techstore.svg"
 MENU = ["Inicio", "Catálogo", "Ofertas", "Novedades", "Marcas"]
 
@@ -13,6 +14,7 @@ def logotipo(tamano, blanco=False):
     return ft.Row(
         [
             ft.Image(src=LOGO, width=lado, height=lado, color=e.BLANCO if blanco else None),
+            # El nombre de la tienda se dibuja aparte del símbolo.
             e.texto(
                 "Tech", tamano, e.EXTRABOLD, e.BLANCO if blanco else e.TEXTO,
                 letras=-tamano * 0.045,
