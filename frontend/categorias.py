@@ -23,11 +23,11 @@ def tarjeta_categoria(categoria, ancho):
                 e.BOLD, text_align=ft.TextAlign.CENTER,
             ),
         ],
-        col=1, spacing=10, horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+        spacing=10, horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
     )
 
 
-def crear_categorias(ancho, escritorio):
+def crear_categorias(ancho, escritorio, navegar):
     if escritorio:
         columnas = 7
     elif ancho >= 520:
@@ -41,7 +41,13 @@ def crear_categorias(ancho, escritorio):
         [
             e.titulo_seccion("Explora por categoría", ancho),
             ft.ResponsiveRow(
-                [tarjeta_categoria(item, ancho_celda) for item in CATEGORIAS.values()],
+                [
+                    ft.Container(
+                        col=1, data=clave, on_click=navegar,
+                        content=tarjeta_categoria(categoria, ancho_celda),
+                    )
+                    for clave, categoria in CATEGORIAS.items()
+                ],
                 columns=columnas, spacing=espacio, run_spacing=16,
                 alignment=ft.MainAxisAlignment.CENTER,
             ),

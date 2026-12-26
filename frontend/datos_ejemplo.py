@@ -12,10 +12,18 @@ CATEGORIAS = {
     "accesorios": {"nombre": "Accesorios", "imagen": "categoria_accesorios.png"},
 }
 
-# Las categorías y los destacados comparten las fichas y el orden del catálogo.
+# Las vistas comparten las fichas y el orden del catálogo.
 PRODUCTOS = {categoria: [] for categoria in CATEGORIAS}
+PRODUCTOS_POR_MARCA = {}
 DESTACADOS = []
+OFERTAS = []
+NOVEDADES = []
 for producto in CATALOGO_PRODUCTOS:
     PRODUCTOS[producto["categoria"]].append(producto)
-    if producto["destacado"]:
+    PRODUCTOS_POR_MARCA.setdefault(producto["marca"], []).append(producto)
+    if producto["etiqueta"] in ("Nuevo", "Oferta"):
         DESTACADOS.append(producto)
+    if producto["etiqueta"] == "Oferta":
+        OFERTAS.append(producto)
+    elif producto["etiqueta"] == "Nuevo":
+        NOVEDADES.append(producto)

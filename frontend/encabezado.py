@@ -3,6 +3,7 @@
 import flet as ft
 
 from frontend import estilos as e
+from frontend.datos_ejemplo import CATEGORIAS, PRODUCTOS_POR_MARCA
 
 # Cambia esta ruta para reemplazar el símbolo del encabezado y del pie de página.
 LOGO = "/images/logo/techstore.svg"
@@ -26,9 +27,18 @@ def logotipo(tamano, blanco=False):
     )
 
 
-def buscador(ancho):
-    # Solo hay texto e iconos. No hay un campo de entrada editable.
+def crear_campo_busqueda():
+    return ft.TextField(
+        hint_text="Buscar por nombre o ID...", hint_max_lines=1,
+        expand=True, dense=True, content_padding=0, border=ft.NoInputBorder(),
+        color=e.TEXTO, cursor_color=e.AZUL, text_input_action=ft.TextInputAction.SEARCH,
+    )
+
+
+def buscador(ancho, campo):
     tamano = 15 if ancho >= 380 else min(13, ancho / 25)
+    campo.text_size = tamano
+    campo.hint_style = ft.TextStyle(size=tamano, font_family=e.REGULAR, color=e.SECUNDARIO)
     return ft.Container(
         bgcolor=e.FONDO_BUSCADOR,
         height=e.ALTO_BUSCADOR,
@@ -36,15 +46,12 @@ def buscador(ancho):
         padding=ft.Padding.only(left=16),
         content=ft.Row(
             [
-                e.texto(
-                    "Buscar productos, marcas y más...", tamano,
-                    e.REGULAR, e.SECUNDARIO, expand=True,
-                    max_lines=1, overflow=ft.TextOverflow.ELLIPSIS,
-                ),
+                campo,
                 ft.Container(
                     width=56, height=e.ALTO_BUSCADOR, bgcolor=e.AZUL,
                     border_radius=e.RADIO_BOTON, alignment=ft.Alignment.CENTER,
                     content=ft.Icon(ft.Icons.SEARCH, color=e.BLANCO, size=26),
+                    on_click=campo.on_submit, tooltip="Buscar",
                 ),
             ],
             spacing=6,
@@ -52,7 +59,7 @@ def buscador(ancho):
     )
 
 
-def opciones_usuario(ancho, con_texto):
+def opciones_usuario(ancho, con_texto, contador, abrir_carrito):
     icono = 26 if ancho >= 400 else 22
     carrito = ft.Stack(
         width=icono + 11,
@@ -60,9 +67,9 @@ def opciones_usuario(ancho, con_texto):
         controls=[
             ft.Icon(ft.Icons.SHOPPING_CART_OUTLINED, color=e.TEXTO, size=icono, bottom=0, left=0),
             ft.Container(
-                width=20, height=20, top=0, right=0, bgcolor=e.CONTADOR,
-                shape=ft.BoxShape.CIRCLE, alignment=ft.Alignment.CENTER,
-                content=e.texto("2", 12, e.BOLD, e.BLANCO),
+                min_width=20, height=20, top=0, right=0, bgcolor=e.CONTADOR,
+                padding=ft.Padding.symmetric(horizontal=3), border_radius=10,
+                alignment=ft.Alignment.CENTER, content=contador,
             ),
         ],
     )
@@ -74,33 +81,36 @@ def opciones_usuario(ancho, con_texto):
 
     return ft.Row(
         [
-            ft.Icon(ft.Icons.FAVORITE_BORDER, size=icono, color=e.TEXTO),
-            ft.Container(width=1, height=24, bgcolor=e.SEPARADOR),
             ft.Row(cuenta, tight=True, spacing=5),
             ft.Container(width=1, height=24, bgcolor=e.SEPARADOR),
-            ft.Row(compra, tight=True, spacing=4),
+            ft.Container(
+                content=ft.Row(compra, tight=True, spacing=4),
+                on_click=abrir_carrito, tooltip="Abrir carrito",
+            ),
         ],
         spacing=14 if ancho >= 960 else (10 if ancho >= 400 else 6),
         tight=True,
     )
 
 
-def crear_encabezado(ancho, movil, escritorio):
+def crear_encabezado(ancho, movil, escritorio, contador, abrir_carrito, campo_busqueda):
+    barra = buscador(ancho, campo_busqueda)
+    opciones = opciones_usuario(ancho, ancho >= 520 if movil else escritorio, contador, abrir_carrito)
     if movil:
         fila = ft.Row(
-            [logotipo(min(30, ancho * 0.08)), opciones_usuario(ancho, ancho >= 520)],
+            [logotipo(min(30, ancho * 0.08)), opciones],
             alignment=ft.MainAxisAlignment.SPACE_BETWEEN, spacing=0,
         )
-        contenido = ft.Column([fila, buscador(ancho)], spacing=12)
+        contenido = ft.Column([fila, barra], spacing=12)
     else:
         contenido = ft.Row(
             [
                 logotipo(e.TAM_LOGO if escritorio else 31),
                 ft.Container(
-                    content=buscador(ancho), width=ancho * 0.40 if escritorio else None,
+                    content=barra, width=ancho * 0.40 if escritorio else None,
                     expand=not escritorio,
                 ),
-                opciones_usuario(ancho, escritorio),
+                opciones,
             ],
             alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             spacing=0 if escritorio else 20,
@@ -114,22 +124,49 @@ def crear_encabezado(ancho, movil, escritorio):
     )
 
 
-def crear_navegacion(ancho, movil, escritorio):
+def menu_desplegable(boton, opciones, vista, navegar):
+    return ft.PopupMenuButton(
+        content=boton, padding=0, bgcolor=e.BLANCO,
+        menu_position=ft.PopupMenuPosition.UNDER,
+        shape=ft.RoundedRectangleBorder(radius=e.RADIO_BOTON),
+        items=[
+            ft.PopupMenuItem(
+                content=e.texto(nombre, 15, e.MEDIUM, e.AZUL if clave == vista else e.TEXTO),
+                data=clave, on_click=navegar,
+            )
+            for clave, nombre in opciones
+        ],
+    )
+
+
+def crear_navegacion(ancho, movil, escritorio, vista, navegar):
     tamano = e.TAM_MENU if escritorio else min(15, ancho / 25)
     opciones = []
+    seccion_activa = "Catálogo" if vista in CATEGORIAS else vista.capitalize()
+    if vista.startswith("marca:"):
+        seccion_activa = "Marcas"
     for nombre in MENU:
-        inicio = nombre == "Inicio"
-        elementos = [e.texto(nombre, tamano, e.BOLD if inicio else e.SEMIBOLD, e.AZUL if inicio else e.TEXTO)]
-        if nombre == "Catálogo":
-            elementos.append(ft.Icon(ft.Icons.KEYBOARD_ARROW_DOWN, color=e.TEXTO, size=tamano + 3))
-        opciones.append(
-            ft.Container(
-                height=e.ALTO_NAVEGACION if escritorio else 44,
-                padding=ft.Padding.only(top=4 if inicio else 0),
-                border=ft.Border.only(bottom=ft.BorderSide(4, e.AZUL)) if inicio else None,
-                content=ft.Row(elementos, spacing=1, tight=True),
-            )
+        activa = nombre == seccion_activa
+        color = e.AZUL if activa else e.TEXTO
+        elementos = [e.texto(nombre, tamano, e.BOLD if activa else e.SEMIBOLD, color)]
+        if nombre in ("Catálogo", "Marcas"):
+            elementos.append(ft.Icon(ft.Icons.KEYBOARD_ARROW_DOWN, color=color, size=tamano + 3))
+        boton = ft.Container(
+            height=e.ALTO_NAVEGACION if escritorio else 44,
+            padding=ft.Padding.only(top=4 if activa else 0),
+            border=ft.Border.only(bottom=ft.BorderSide(4, e.AZUL)) if activa else None,
+            content=ft.Row(elementos, spacing=1, tight=True),
         )
+        if nombre in ("Inicio", "Ofertas", "Novedades"):
+            boton.data = nombre.lower()
+            boton.on_click = navegar
+        elif nombre == "Catálogo":
+            categorias = [(clave, categoria["nombre"]) for clave, categoria in CATEGORIAS.items()]
+            boton = menu_desplegable(boton, categorias, vista, navegar)
+        elif nombre == "Marcas":
+            marcas = [(f"marca:{marca}", marca) for marca in sorted(PRODUCTOS_POR_MARCA, key=str.casefold)]
+            boton = menu_desplegable(boton, marcas, vista, navegar)
+        opciones.append(boton)
 
     menu = ft.Row(
         opciones, tight=not movil, spacing=38 if escritorio else (0 if movil else 14),
